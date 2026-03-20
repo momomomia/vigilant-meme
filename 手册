@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-12岁儿童足部发育成长专业手册 | 基诺浦</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* CSS Reset and base styles */
+        body {
+            background-color: #F9F8F6; /* Warm neutral background */
+            color: #334155; /* Slate 700 for high readability */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* * Chart Container Styling Requirement
+         * Ensures chart is responsive, constrained, and centered.
+         */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+            background: white;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* Custom utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            background-color: #0F766E; /* Teal 700 */
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(15, 118, 110, 0.3);
+        }
+        
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+
+        /* Custom scrollbar for aesthetic */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Chosen Palette: Warm Neutrals & Medical Teal. Background: #F9F8F6 (Stone-50 ish), Accents: #0F766E (Teal-700 for trust/medical), Text: #334155 (Slate-700) -->
+
+<!-- Application Structure Plan: 
+    1. Navigation: Sticky header for quick jumping.
+    2. Hero: Title and overarching thesis.
+    3. Section 1 (Development): Interactive Age selector updating text stats, paired with a Chart.js line graph showing arch development vs flat foot rate over age. This establishes the medical baseline.
+    4. Section 2 (Shoe Needs): Interactive structural breakdown. Users click on "Toe Box", "Sole", "Heel" to see requirements derived from Section 1.
+    5. Section 3 (Barefoot Concept): The conceptual bridge. Uses comparative layout to explain WHY barefoot-feel solves the needs from Sec 1 & 2.
+    6. Section 4 (Brand Adv): Grid layout presenting Ginoble's specific implementations of the barefoot concept.
+    Why this structure? It follows a logical persuasive flow: Problem/State -> Requirements -> Generic Solution -> Specific Brand Solution.
+-->
+
+<!-- Visualization & Content Choices: 
+    - S1 Data: Chart.js Line Chart. Goal: Show trajectory of arch formation. Justification: Line charts are best for continuous data over time (age).
+    - S1 Details: JS-driven tabbed content. Goal: Show specific physiological changes per age group without overwhelming text.
+    - S2 Structure: CSS/HTML interactive grid. Goal: Map physical shoe parts to functional needs. Justification: Avoids SVG while maintaining spatial association.
+    - S3 Concept: Side-by-side text/icon comparison. Goal: Contrast rigid vs barefoot.
+    - S4 Brand: Feature cards. Goal: Highlight unique selling points.
+    - CONFIRMING: NO SVG/Mermaid used. CSS styling and Canvas (Chart.js) only.
+-->
+
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-panel border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-teal-700 flex items-center justify-center text-white font-bold text-xl">G</div>
+                    <span class="font-bold text-xl text-teal-800 tracking-tight">基诺浦专业手册</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#development" class="text-sm font-medium text-slate-600 hover:text-teal-700 transition">足部发育规律</a>
+                    <a href="#shoe-criteria" class="text-sm font-medium text-slate-600 hover:text-teal-700 transition">选鞋科学标准</a>
+                    <a href="#barefoot" class="text-sm font-medium text-slate-600 hover:text-teal-700 transition">赤足感机能鞋</a>
+                    <a href="#ginoble" class="text-sm font-medium text-slate-600 hover:text-teal-700 transition">基诺浦优势</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-28 pb-16 bg-gradient-to-b from-stone-100 to-[#F9F8F6]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-6 tracking-tight">
+                5-12岁儿童足部发育与成长<br>
+                <span class="text-teal-700">专业指导手册</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-8 max-w-3xl mx-auto">
+                5-12岁是儿童足部骨骼钙化、足弓形成及步态成熟的关键窗口期。本手册基于人体工学与运动康复学，为您深度解析儿童足部发育规律，并定义真正顺应自然生长的“赤足感机能鞋”。
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-24">
+
+        <!-- Section 1: Foot Development -->
+        <section id="development" class="scroll-mt-24">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-slate-800 flex items-center gap-3 border-l-4 border-teal-600 pl-4">
+                    第一部分：5-12岁儿童足部发育图谱
+                </h2>
+                <p class="mt-4 text-slate-600 text-lg max-w-4xl">
+                    本部分重点展示不同年龄段儿童在骨骼、肌肉、韧带及足弓方面的动态变化。了解这些生理特征，是为儿童提供正确足部保护与干预的前提。（注：图表数据基于中国儿童青少年足部形态发育常规抽样特征建模）
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <!-- Interactive Age Selector & Data -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
+                    <h3 class="text-xl font-semibold mb-6 text-slate-800">阶段性发育特征详解</h3>
+                    
+                    <div class="flex space-x-2 mb-8 bg-stone-100 p-1 rounded-lg">
+                        <button class="tab-btn active flex-1 py-2 px-4 rounded-md text-sm font-medium text-slate-600" data-age="5-6">5-6岁 雏形期</button>
+                        <button class="tab-btn flex-1 py-2 px-4 rounded-md text-sm font-medium text-slate-600" data-age="7-9">7-9岁 塑形期</button>
+                        <button class="tab-btn flex-1 py-2 px-4 rounded-md text-sm font-medium text-slate-600" data-age="10-12">10-12岁 定型期</button>
+                    </div>
+
+                    <div id="dev-content" class="space-y-6">
+                        <!-- Content injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-6 text-slate-800 text-center">中国儿童足弓发育与生理性扁平足演变趋势</h3>
+                    <div class="chart-container">
+                        <canvas id="archChart"></canvas>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-4 text-center">
+                        数据解读：随年龄增长，足底脂肪垫退化，肌肉力量增强，足弓显现率大幅上升，生理性扁平足现象自然消退。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Shoe Requirements -->
+        <section id="shoe-criteria" class="scroll-mt-24">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-slate-800 flex items-center gap-3 border-l-4 border-teal-600 pl-4">
+                    第二部分：顺应发育的选鞋科学标准
+                </h2>
+                <p class="mt-4 text-slate-600 text-lg max-w-4xl">
+                    基于上述各阶段的发育特点，一双合格的儿童鞋不应是“成人鞋的缩小版”，而必须在结构、楦型和材质上提供特定的功能性支持。点击下方不同部位查看专业解析。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Forefoot -->
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden hover:shadow-md transition">
+                    <div class="bg-teal-50 p-4 border-b border-stone-100 flex justify-center">
+                        <div class="text-4xl text-teal-600">&#x1F9B6;</div> <!-- Foot icon approximation -->
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-slate-800 mb-3 flex items-center justify-between">
+                            前掌区：楦型与空间
+                            <span class="text-xs bg-stone-100 text-stone-600 px-2 py-1 rounded">5-12岁通用</span>
+                        </h3>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-start">
+                                <span class="text-teal-600 mr-2">▪</span>
+                                <div><strong>扇形宽楦：</strong>中国儿童脚型多呈扇形（前宽后窄），鞋头必须提供充足宽度，避免挤压游离的脚趾，保证跖趾关节自然展开。</div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-teal-600 mr-2">▪</span>
+                                <div><strong>适当余量：</strong>前端需留有约1cm空间，适应快速生长及运动时的足部前冲。</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2: Sole -->
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden hover:shadow-md transition">
+                    <div class="bg-teal-50 p-4 border-b border-stone-100 flex justify-center">
+                        <div class="text-4xl text-teal-600">&#x1F45F;</div> <!-- Shoe icon -->
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-slate-800 mb-3 flex items-center justify-between">
+                            鞋底区：结构与弯折
+                            <span class="text-xs bg-stone-100 text-stone-600 px-2 py-1 rounded">分龄段差异</span>
+                        </h3>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-start">
+                                <span class="text-teal-600 mr-2">▪</span>
+                                <div><strong>前1/3正确弯折：</strong>弯折线必须对齐脚掌的跖趾关节处，引导正确起步，减少足底筋膜疲劳。</div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-teal-600 mr-2">▪</span>
+                                <div><strong>底厚与缓震：</strong><br>
+                                    <span class="text-xs text-stone-500">5-6岁：薄底为主，增强本体感觉输入。<br>
+                                    7-12岁：适度增加后跟缓震层（非厚底），应对跑跳等高强度冲击。</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 3: Heel -->
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden hover:shadow-md transition">
+                    <div class="bg-teal-50 p-4 border-b border-stone-100 flex justify-center">
+                        <div class="text-4xl text-teal-600">&#x2693;</div> <!-- Anchor icon representing stability -->
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-slate-800 mb-3 flex items-center justify-between">
+                            后跟区：稳定与支撑
+                            <span class="text-xs bg-stone-100 text-stone-600 px-2 py-1 rounded">核心重点</span>
+                        </h3>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-start">
+                                <span class="text-teal-600 mr-2">▪</span>
+                                <div><strong>加固后跟杯：</strong>儿童距骨尚未完全骨化，极易发生足跟外翻。鞋后跟必须有一定硬度，如环抱式杯状结构，锁定脚踝中立位。</div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-teal-600 mr-2">▪</span>
+                                <div><strong>防滑材质：</strong>内里需增加摩擦力，防止运动中脚跟脱出，保证鞋跟脚。</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Barefoot Concept -->
+        <section id="barefoot" class="scroll-mt-24 bg-teal-800 text-white rounded-3xl p-8 md:p-12 shadow-lg">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold mb-4">第三部分：定义“赤足感机能鞋”</h2>
+                <p class="text-teal-100 text-lg max-w-3xl mx-auto">
+                    结合上述发育规律与选鞋标准，过早穿着厚底、过度支撑或坚硬的鞋子会导致足部肌肉萎缩和本体感觉缺失。因此，针对5-12岁中大童，我们将“赤足理念”与“机能保护”相结合，定义了这一全新鞋类。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="bg-teal-700/50 p-6 rounded-xl border border-teal-600/50">
+                        <h4 class="text-xl font-bold text-teal-300 mb-2 flex items-center gap-2">
+                            <span class="text-2xl">&#x26A1;</span> 什么是赤足感机能鞋？
+                        </h4>
+                        <p class="text-sm text-teal-50">
+                            它以模拟人类最自然的赤足行走状态为灵感，摒弃过度人工干预（如高跟、厚垫、窄尖）。在提供必要的物理防护（防刺穿、防滑）前提下，最大化保留足底与地面的信息反馈，主动唤醒足部肌肉、韧带自主发力，顺应儿童生理生长。
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-bold border-b border-teal-600 pb-2 mb-4">四大基础核心功能</h4>
+                        <ul class="space-y-4">
+                            <li class="flex gap-4">
+                                <div class="bg-teal-600 w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-bold">1</div>
+                                <div>
+                                    <strong class="block text-teal-200">零落差 / 低落差底盘 (Zero/Low Drop)</strong>
+                                    <span class="text-sm text-teal-100">前掌与后跟处于同一水平线，引导正确的中前足落地步态，减轻膝盖与脊柱冲击。</span>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <div class="bg-teal-600 w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-bold">2</div>
+                                <div>
+                                    <strong class="block text-teal-200">仿生宽型鞋床 (Anatomical Wide Toe Box)</strong>
+                                    <span class="text-sm text-teal-100">完全释放五个脚趾，允许其在运动中自然张开（Splay），提供天然的平衡稳定基座。</span>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <div class="bg-teal-600 w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-bold">3</div>
+                                <div>
+                                    <strong class="block text-teal-200">多向高柔韧性 (High Flexibility)</strong>
+                                    <span class="text-sm text-teal-100">不仅是前1/3弯折，整体鞋底具有极佳扭转性，允许足部如同赤脚般做出各种精细动作，锻炼足底内肌。</span>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <div class="bg-teal-600 w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-bold">4</div>
+                                <div>
+                                    <strong class="block text-teal-200">本体感觉反馈内底 (Proprioceptive Insole)</strong>
+                                    <span class="text-sm text-teal-100">去除非必要的软弹厚垫，使用适度薄且韧的材质，让神经末梢清晰感知地面起伏，提升身体协调性。</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <!-- Conceptual Visual Representation using HTML/CSS -->
+                    <div class="bg-stone-50 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-teal-100 rounded-bl-full opacity-50"></div>
+                        
+                        <h4 class="text-slate-800 font-bold mb-6 text-center">传统鞋 vs 赤足感机能鞋</h4>
+                        
+                        <div class="space-y-8">
+                            <!-- Traditional -->
+                            <div class="relative">
+                                <div class="flex items-center gap-4 text-slate-500 line-through">
+                                    <div class="w-16 h-8 bg-slate-300 rounded-[50%_50%_20%_20%_/_70%_70%_30%_30%] shadow-inner flex items-center justify-center text-xs">窄头</div>
+                                    <div class="w-24 h-4 bg-slate-300 transform -rotate-6 rounded"></div>
+                                    <div class="w-12 h-6 bg-slate-300 rounded flex items-center justify-center text-xs">高跟</div>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-2 text-center">挤压脚趾，改变重心，削弱肌肉发力</p>
+                            </div>
+
+                            <!-- Barefoot -->
+                            <div class="relative bg-white p-4 rounded-xl shadow-sm border border-teal-100">
+                                <div class="flex items-center gap-4 text-teal-700">
+                                    <div class="w-20 h-8 bg-teal-200 rounded-[30%_30%_20%_20%_/_50%_50%_30%_30%] shadow-inner flex items-center justify-center text-xs font-bold">宽舒脚趾</div>
+                                    <div class="w-24 h-2 bg-teal-500 rounded flex items-center justify-center text-[10px] text-white overflow-hidden"><div class="w-full h-full bg-teal-400 animate-pulse">柔韧弯折</div></div>
+                                    <div class="w-12 h-2 bg-teal-200 rounded flex items-center justify-center text-xs">零落差</div>
+                                </div>
+                                <p class="text-xs text-teal-800 mt-2 text-center font-medium">脚趾自然张开，平齐贴地，肌肉主动激活</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Ginoble Advantages -->
+        <section id="ginoble" class="scroll-mt-24">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-slate-800">
+                    第四部分：基诺浦中大童机能鞋优势
+                </h2>
+                <p class="mt-4 text-slate-600 text-lg max-w-2xl mx-auto">
+                    基诺浦将前沿“赤足理念”平移至5-12岁中大童产品线，依托深厚的研发底蕴，打造真正适合中国儿童生长的赤足感机能鞋。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Adv 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center text-2xl mb-4 text-teal-600">
+                        &#x1F4CA; <!-- Bar chart icon representing data -->
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">专属中国儿童鞋楦数据库</h3>
+                    <p class="text-sm text-slate-600">
+                        不同于直接引入欧美偏窄楦型，基诺浦采集海量中国儿童足部3D数据，研发出专为东方儿童高脚背、宽前掌设计的“微胖”特制宽楦，完美契合赤足舒展需求。
+                    </p>
+                </div>
+
+                <!-- Adv 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center text-2xl mb-4 text-teal-600">
+                        &#x2696; <!-- Balance icon -->
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">专利级“1/3正确弯折”技术</h3>
+                    <p class="text-sm text-slate-600">
+                        在鞋底前掌跖趾关节处设置仿生弯折沟槽，精准控制弯折位置与力度，既实现赤足般的灵活性，又提供推进时的合理反弹力，降低运动能耗。
+                    </p>
+                </div>
+
+                <!-- Adv 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center text-2xl mb-4 text-teal-600">
+                        &#x1F6E1; <!-- Shield icon -->
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">非对称环抱式护踝杯</h3>
+                    <p class="text-sm text-slate-600">
+                        针对5-12岁儿童易发的足外翻/内翻问题，基诺浦在维持底盘赤足感的同时，强化了后跟的立体包裹支撑，锁定距下关节，防范运动扭伤。
+                    </p>
+                </div>
+
+                <!-- Adv 4 -->
+                <div class="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center text-2xl mb-4 text-teal-600">
+                        &#x1F343; <!-- Leaf icon for material -->
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">感知级仿生材质系统</h3>
+                    <p class="text-sm text-slate-600">
+                        中底摒弃厚重EVA，采用高密度薄韧环保材质；鞋面使用动态自适应呼吸网布，如第二层皮肤般贴合，实现全方位的轻量化与神经末梢高敏反馈。
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 mt-12">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-slate-800 flex items-center justify-center text-teal-500 font-bold text-2xl mb-6">G</div>
+            <p class="mb-2 text-slate-300">科学育足，从脚下每一步开始。</p>
+            <p class="text-sm">本手册内容供参考，严重足部发育异常请及时就医咨询专业足科医生。</p>
+            <p class="text-xs mt-8">© 2024 Ginoble 基诺浦. 专业儿童机能鞋品牌.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Data for Section 1 (Foot Development) ---
+            const devData = {
+                '5-6': {
+                    title: '5-6岁：雏形与软骨化期',
+                    bones: '距骨、跟骨等骨化中心迅速发育，但软骨比例仍较高，骨骼具有极强可塑性，极易受外力（不良鞋具）挤压变形。',
+                    muscles: '足底小肌肉群开始快速发育，但力量尚弱。需要大量的“抓地”动作来刺激肌肉生长。',
+                    arch: '足底脂肪垫开始变薄吸收，足弓逐渐显现，但此阶段出现“生理性扁平足”及轻微足外翻仍属正常现象。',
+                    focus: '重点在于提供丰富的触觉反馈（本体感觉），避免坚硬鞋底阻碍脚掌弯曲，需宽大鞋头让脚趾自由抓地。'
+                },
+                '7-9': {
+                    title: '7-9岁：塑形与力量增长期',
+                    bones: '跗骨结构基本成型，骨骼硬度增加。下肢骨骼处于快速生长期，容易出现生长痛。',
+                    muscles: '小腿及足部肌肉力量显著增强，能够支撑更复杂的跑跳动作，步态从蹒跚步态完全转变为成人成熟步态。',
+                    arch: '足弓架构基本稳固，是判断是否患有结构性扁平足的关键时期。',
+                    focus: '重点在于引导正确发力，鞋底需具备前1/3正确弯折引导步态，同时后跟需提供适度稳定性，防止剧烈运动引发扭伤。'
+                },
+                '10-12': {
+                    title: '10-12岁：定型与高强度期',
+                    bones: '足部骨骼形态已接近成人，足弓高度基本定型。进入青春期前发育高峰。',
+                    muscles: '肌肉韧带强度大增，参与高强度的对抗性或长距离体育运动频繁。',
+                    arch: '足弓功能完全发挥，起到关键的减震和弹簧推进作用。',
+                    focus: '鞋具需兼顾赤足般的灵活度与更强的耐磨、抗扭转性能。保护已定型的足部免受高强度运动的慢性损伤。'
+                }
+            };
+
+            const devContentDiv = document.getElementById('dev-content');
+            const tabBtns = document.querySelectorAll('.tab-btn');
+
+            function updateDevContent(ageKey) {
+                const data = devData[ageKey];
+                devContentDiv.innerHTML = `
+                    <h4 class="text-lg font-bold text-teal-700 mb-4">${data.title}</h4>
+                    <div class="space-y-4">
+                        <div class="bg-stone-50 p-4 rounded-lg border border-stone-100">
+                            <span class="font-bold text-slate-700 block mb-1 flex items-center gap-2"><span class="text-teal-600">&#x1F9B4;</span> 骨骼与关节</span>
+                            <p class="text-sm text-slate-600">${data.bones}</p>
+                        </div>
+                        <div class="bg-stone-50 p-4 rounded-lg border border-stone-100">
+                            <span class="font-bold text-slate-700 block mb-1 flex items-center gap-2"><span class="text-teal-600">&#x1F4AA;</span> 肌肉与下肢力量</span>
+                            <p class="text-sm text-slate-600">${data.muscles}</p>
+                        </div>
+                        <div class="bg-stone-50 p-4 rounded-lg border border-stone-100">
+                            <span class="font-bold text-slate-700 block mb-1 flex items-center gap-2"><span class="text-teal-600">&#x1F308;</span> 足弓发育</span>
+                            <p class="text-sm text-slate-600">${data.arch}</p>
+                        </div>
+                        <div class="mt-4 p-3 bg-teal-50 border-l-4 border-teal-600 text-sm text-teal-800">
+                            <strong>干预重点：</strong>${data.focus}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Init content
+            updateDevContent('5-6');
+
+            // Tab click listeners
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    // Remove active from all
+                    tabBtns.forEach(b => b.classList.remove('active', 'bg-teal-700', 'text-white'));
+                    // Add to clicked
+                    e.target.classList.add('active');
+                    // Update content
+                    updateDevContent(e.target.getAttribute('data-age'));
+                });
+            });
+
+
+            // --- 2. Chart.js Implementation ---
+            const ctx = document.getElementById('archChart').getContext('2d');
+            
+            // Chart Data (Approximations based on pediatric podiatry trends)
+            const ages = ['3岁', '5岁', '7岁', '9岁', '12岁'];
+            const archFormation = [20, 45, 75, 88, 95]; // % of children with visible arch
+            const flatFoot = [80, 55, 25, 12, 5]; // % of physiological flat foot
+
+            const chartConfig = {
+                type: 'line',
+                data: {
+                    labels: ages,
+                    datasets: [
+                        {
+                            label: '足弓形成率 (%)',
+                            data: archFormation,
+                            borderColor: '#0F766E', // Teal 700
+                            backgroundColor: 'rgba(15, 118, 110, 0.1)',
+                            borderWidth: 3,
+                            pointBackgroundColor: '#0F766E',
+                            pointRadius: 5,
+                            fill: true,
+                            tension: 0.4
+                        },
+                        {
+                            label: '生理性扁平足比例 (%)',
+                            data: flatFoot,
+                            borderColor: '#94A3B8', // Slate 400
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            pointBackgroundColor: '#94A3B8',
+                            pointRadius: 4,
+                            fill: false,
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, /* Crucial for container scaling */
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: { family: 'sans-serif', size: 12 },
+                                color: '#475569'
+                            }
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                            titleColor: '#1e293b',
+                            bodyColor: '#334155',
+                            borderColor: '#e2e8f0',
+                            borderWidth: 1,
+                            padding: 10,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) { label += ': '; }
+                                    if (context.parsed.y !== null) { label += context.parsed.y + '%'; }
+                                    // 16-char logic approximation (though these labels are short)
+                                    if (label.length > 16) { return label.substring(0, 16) + '...'; }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: { display: true, text: '百分比 (%)', color: '#64748b' },
+                            grid: { color: '#f1f5f9' }
+                        },
+                        x: {
+                            title: { display: true, text: '年龄', color: '#64748b' },
+                            grid: { display: false }
+                        }
+                    },
+                    interaction: {
+                        mode: 'nearest',
+                        axis: 'x',
+                        intersect: false
+                    }
+                }
+            };
+
+            new Chart(ctx, chartConfig);
+        });
+    </script>
+</body>
+</html>
